@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+
+const int NUM_EXPERIMENTS = 4; 
+const int NUM_READINGS = 3;    
+
+int main() {
+    for (int experiment = 1; experiment <= NUM_EXPERIMENTS; experiment++) {
+        cout << "Experiment #" << experiment << endl; 
+        double sum = 0.0;     
+        double reading = 0.0;
+
+        for (int i = 1; i <= NUM_READINGS; i++) {
+            cout << "Enter reading " << i << ": "; 
+            cin >> reading; 
+            sum += reading; 
+        }
+
+        double average = sum / NUM_READINGS;
+
+        cout << "Experiment #" << experiment << " results:" << endl;
+        cout << "Average of readings: " << average << endl;
+
+        if (average < 100) {
+            cout << "Below acceptable range" << endl;
+        } else if (average >= 100 && average <= 300) {
+            cout << "Within acceptable range" << endl;
+        } else {
+            cout << "Above acceptable range" << endl;
+        }
+
+        cout << "-----------------------------" << endl;
+    }
+
+    cout << "All experiments completed." << endl;
+    return 0;
+}
